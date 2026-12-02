@@ -63,7 +63,7 @@
 <a class="backlink" href="../index.html#card-meta-muse-ecosystem-2026-12-01">← 返回首页</a>
 
 <h1>GitHub 上的 Meta Muse 生态：一份开源项目调研</h1>
-<p class="meta">发布于 2026 年 12 月 1 日 · 最近更新：2026 年 12 月 2 日（新增 14 个项目，补记 Muse Charm 上市） · 调研范围：GitHub 公开仓库 · 入选项目 53 个（另附同名排除清单）</p>
+<p class="meta">发布于 2026 年 12 月 1 日 · 最近更新：2026 年 12 月 2 日（新增 14 个项目，补记 Muse Charm 上市；同日补录 2 个 awesome 列表项目） · 调研范围：GitHub 公开仓库 · 入选项目 55 个（另附同名排除清单）</p>
 
 <p class="lede">2026 年 9 月 8 日，Meta 发布了个人 AI 智能体 Muse：入口是 muse.ai、移动 App 与 WhatsApp，每位用户在 Meta 云端有一台专属虚拟机，关掉 App 之后它仍在后台替你发邮件、订行程、填表、购物，敏感动作要经过名为 Sentinel 的安全层放行。驱动它的是 Meta Superintelligence Labs 的 Muse Spark 1.3 模型。Muse 本体没有开源，Meta 只开放了设备 SDK、编程智能体的 SDK 与协议文档、以及开源权重模型的推理插件。然而产品上线后约三周，GitHub 上就长出了一整片社区生态：逆向封装的 API、命令行客户端、协议 SDK、技能存档、微信桥接、硬件玩法，甚至研究注册与邀请协议的灰色项目。本文基于 2026 年 12 月 1 日首轮检索与 12 月 2 日复查（共扫到 162 个候选仓库，甄别后入选 53 个），按八个类别梳理这片生态，并给出我们的观察与判断。</p>
 
@@ -130,7 +130,7 @@
 
 <h2 id="code">三、Muse Code 生态</h2>
 
-<p>Muse Code 是随 Muse Spark 1.2 在 8 月 5 日推出的终端编程智能体，官方只给了 CLI 本体（闭源）和 SDK/协议文档。社区补的正是中间这层：桌面 GUI、编辑器集成。五个入选项目里有两个桌面应用重名 muse-desktop（分别由 robzilla1738 与 EtienneLescot 维护，注意区分），两个走 ACP（Agent Client Protocol）适配路线，把 Muse Code 接进 Zed、IntelliJ、VS Code 等编辑器。这一类的共同逻辑是：既然官方 SDK 把会话协议（MSP）定下来了，界面层就可以百花齐放——这也是官方开放协议文档最直接的生态回报。本轮新增 RandyNorthrup/muse-spark-code（20 星）：一个非官方 VS Code 扩展，把 Muse Spark 模型直接变成编辑器里的编程智能体。</p>
+<p>Muse Code 是随 Muse Spark 1.2 在 8 月 5 日推出的终端编程智能体，官方只给了 CLI 本体（闭源）和 SDK/协议文档。社区补的正是中间这层：桌面 GUI、编辑器集成。五个入选项目里有两个桌面应用重名 muse-desktop（分别由 robzilla1738 与 EtienneLescot 维护，注意区分），两个走 ACP（Agent Client Protocol）适配路线，把 Muse Code 接进 Zed、IntelliJ、VS Code 等编辑器。这一类的共同逻辑是：既然官方 SDK 把会话协议（MSP）定下来了，界面层就可以百花齐放——这也是官方开放协议文档最直接的生态回报。本轮新增 RandyNorthrup/muse-spark-code（20 星）：一个非官方 VS Code 扩展，把 Muse Spark 模型直接变成编辑器里的编程智能体。同日补录 metacpp/awesome-muse-code（1 星）：目前唯一专门索引 Muse Code 工具、插件、MCP 服务器与指南的 awesome 列表，体量虽小，栏目结构本身就是一张这一类的生态地图。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
@@ -140,11 +140,12 @@
 <tr><td class="repo"><a href="https://github.com/EtienneLescot/muse-desktop">EtienneLescot/muse-desktop</a></td><td class="num">19</td><td class="num">4</td><td>JavaScript</td><td>Muse Code 桌面应用，带可选的 computer use（让它看屏幕、动鼠标键盘）</td><td>第三方 GUI</td></tr>
 <tr><td class="repo"><a href="https://github.com/bex-co/muse-code-acp">bex-co/muse-code-acp</a></td><td class="num">15</td><td class="num">6</td><td>TypeScript</td><td>非官方 ACP 适配器：在 Zed、VS Code 等支持 Agent Client Protocol 的编辑器里用 Muse</td><td>第三方适配器</td></tr>
 <tr><td class="repo"><a href="https://github.com/RandyNorthrup/muse-spark-code">RandyNorthrup/muse-spark-code</a></td><td class="num">20</td><td class="num">4</td><td>TypeScript</td><td>非官方 VS Code 扩展：把 Meta 的 Muse Spark 模型变成编辑器里的编程智能体</td><td>第三方编辑器集成（非官方）</td></tr>
+<tr><td class="repo"><a href="https://github.com/metacpp/awesome-muse-code">metacpp/awesome-muse-code</a></td><td class="num">1</td><td class="num">4</td><td>—</td><td>Muse Code 的精选资源列表：工具、扩展、技能、集成与学习资料，含插件、MCP 服务器、编辑器集成与 SDK/协议等栏目</td><td>聚合列表</td></tr>
 </table></div>
 
 <h2 id="skills">四、技能、用例与聚合列表</h2>
 
-<p>这一类项目不写多少代码，价值在「存档」和「索引」。其中体量最特殊的是 system_prompts_leaks：它不是 Muse 专门项目，而是收录了 30 多个聊天机器人系统提示词的合集，Muse 的系统提示词是其中一章——但它 7.3 万星的量级，恰恰说明公众对「Muse 到底被设定成什么样」的好奇心有多大。对研究者最有用的一手材料是 win4r/MuseAI-Skills：它把 muse.ai 的 68 个官方技能、工作流指南和连接器清单做了运行时快照存档，自述为非官方存档——官方界面随时会改，这类快照是少数能回溯 Muse 技能体系演变的东西。其余几个 awesome 列表和用例集质量参差，aicodedecode/awesome-muse-skills 自称收录 2384 个经安全审查的技能，这个数字建议读者自行抽查；jaxxchen003/muse-use-cases 的编辑标准相对扎实：只收 X 上真实用户分享、优先有数字可复制的案例。本轮新增两项技能材料：LuoJiangYong/muse-video-skill（264 星）是面向 Muse Video 模型层的创作技能（剧本/分镜/提示词全流程）；AdityaRaj2434/awesome-muse-ai-skills（8 星）是 39 个 Muse AI 技能的合集目录。</p>
+<p>这一类项目不写多少代码，价值在「存档」和「索引」。其中体量最特殊的是 system_prompts_leaks：它不是 Muse 专门项目，而是收录了 30 多个聊天机器人系统提示词的合集，Muse 的系统提示词是其中一章——但它 7.3 万星的量级，恰恰说明公众对「Muse 到底被设定成什么样」的好奇心有多大。对研究者最有用的一手材料是 win4r/MuseAI-Skills：它把 muse.ai 的 68 个官方技能、工作流指南和连接器清单做了运行时快照存档，自述为非官方存档——官方界面随时会改，这类快照是少数能回溯 Muse 技能体系演变的东西。其余几个 awesome 列表和用例集质量参差，aicodedecode/awesome-muse-skills 自称收录 2384 个经安全审查的技能，这个数字建议读者自行抽查；jaxxchen003/muse-use-cases 的编辑标准相对扎实：只收 X 上真实用户分享、优先有数字可复制的案例。本轮新增两项技能材料：LuoJiangYong/muse-video-skill（264 星）是面向 Muse Video 模型层的创作技能（剧本/分镜/提示词全流程）；AdityaRaj2434/awesome-muse-ai-skills（8 星）是 39 个 Muse AI 技能的合集目录。同日补录 imagineVid/Awesome-muse-video-prompts-and-skills（17 星）：面向模型层 Muse Video 的提示词库，每个案例保留创作者出处、完整提示词与可播放成片，并附时序一致性测试与多语言指南，此前仅作附注提及，本轮升格单列。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
@@ -157,6 +158,7 @@
 <tr><td class="repo"><a href="https://github.com/ezcat207/awesome-meta-muse">ezcat207/awesome-meta-muse</a></td><td class="num">6</td><td class="num">1</td><td>—</td><td>带来源链接的目录：150+ 件用户真实用 Meta Muse 做成的事情</td><td>聚合列表/用例集</td></tr>
 <tr><td class="repo"><a href="https://github.com/LuoJiangYong/muse-video-skill">LuoJiangYong/muse-video-skill</a></td><td class="num">264</td><td class="num">52</td><td>Python</td><td>面向 Muse Video 的创作技能：创意→剧本/分镜/美术/提示词→模型调用指令，38 案例技法库×六角色虚拟剧组，通用 Agent Skills 格式</td><td>技能（模型层 Muse Video）</td></tr>
 <tr><td class="repo"><a href="https://github.com/AdityaRaj2434/awesome-muse-ai-skills">AdityaRaj2434/awesome-muse-ai-skills</a></td><td class="num">8</td><td class="num">2</td><td>—</td><td>Muse AI 技能合集：自称 39 个经实测的技能，把 Muse AI 变成视频工作室、语音实验室、3D 工坊等，附安装指南</td><td>聚合列表/技能目录</td></tr>
+<tr><td class="repo"><a href="https://github.com/imagineVid/Awesome-muse-video-prompts-and-skills">imagineVid/Awesome-muse-video-prompts-and-skills</a></td><td class="num">17</td><td class="num">1</td><td>TypeScript</td><td>带来源可核查的 Muse Video 提示词库：真实成片、时序一致性测试、镜头工作流与多语言指南</td><td>聚合列表/提示词库（模型层 Muse Video）</td></tr>
 </table></div>
 
 <h2 id="bridges">五、渠道桥接：把 Muse 接到微信等入口</h2>
