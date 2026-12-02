@@ -29,6 +29,11 @@
   .hero h1 {
     font-size: clamp(38px, 8vw, 58px); line-height: 1.15; margin: 0 0 16px; color: var(--fg);
     letter-spacing: .02em; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+  }
+  .hero h1 .app-icon {
+    height: 1.1em; width: 1.1em; flex: none; border-radius: 22%;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
   }
   .hero .tagline { font-size: 17px; color: var(--muted); margin: 0 auto 26px; max-width: 620px; }
   .hero .statusbar {
@@ -131,7 +136,7 @@
   <!-- ===== 网站主题 ===== -->
   <header class="hero">
     <p class="kicker">Meta Muse // Open-Source Observatory</p>
-    <h1>Muse 生态观测站</h1>
+    <h1><img class="app-icon" src="assets/app-icon.png" alt="Muse 官方 App 图标">Muse 生态观测站</h1>
     <p class="tagline">持续追踪 GitHub 上的 Meta Muse 开源生态——官方项目、第三方客户端、Muse Code、技能存档、渠道桥接、Gadgets 硬件与开源平替，每日更新。</p>
     <div class="statusbar">
       <span><span class="dot">●</span> SYSTEM ONLINE</span>
