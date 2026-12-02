@@ -63,9 +63,9 @@
 <a class="backlink" href="../index.html#card-meta-muse-ecosystem-2026-12-01">← 返回首页</a>
 
 <h1>GitHub 上的 Meta Muse 生态：一份开源项目调研</h1>
-<p class="meta">发布于 2026 年 12 月 1 日 · 最近更新：2026 年 12 月 1 日（补记 11 月下旬官方动态） · 调研范围：GitHub 公开仓库 · 入选项目 39 个（另附同名排除清单）</p>
+<p class="meta">发布于 2026 年 12 月 1 日 · 最近更新：2026 年 12 月 2 日（新增 14 个项目，补记 Muse Charm 上市） · 调研范围：GitHub 公开仓库 · 入选项目 53 个（另附同名排除清单）</p>
 
-<p class="lede">2026 年 9 月 8 日，Meta 发布了个人 AI 智能体 Muse：入口是 muse.ai、移动 App 与 WhatsApp，每位用户在 Meta 云端有一台专属虚拟机，关掉 App 之后它仍在后台替你发邮件、订行程、填表、购物，敏感动作要经过名为 Sentinel 的安全层放行。驱动它的是 Meta Superintelligence Labs 的 Muse Spark 1.3 模型。Muse 本体没有开源，Meta 只开放了设备 SDK、编程智能体的 SDK 与协议文档、以及开源权重模型的推理插件。然而产品上线后约三周，GitHub 上就长出了一整片社区生态：逆向封装的 API、命令行客户端、协议 SDK、技能存档、微信桥接、硬件玩法，甚至研究注册与邀请协议的灰色项目。本文基于 2026 年 12 月 1 日对 GitHub 的多关键词检索（共扫到 162 个候选仓库，甄别后入选 39 个），按八个类别梳理这片生态，并给出我们的观察与判断。</p>
+<p class="lede">2026 年 9 月 8 日，Meta 发布了个人 AI 智能体 Muse：入口是 muse.ai、移动 App 与 WhatsApp，每位用户在 Meta 云端有一台专属虚拟机，关掉 App 之后它仍在后台替你发邮件、订行程、填表、购物，敏感动作要经过名为 Sentinel 的安全层放行。驱动它的是 Meta Superintelligence Labs 的 Muse Spark 1.3 模型。Muse 本体没有开源，Meta 只开放了设备 SDK、编程智能体的 SDK 与协议文档、以及开源权重模型的推理插件。然而产品上线后约三周，GitHub 上就长出了一整片社区生态：逆向封装的 API、命令行客户端、协议 SDK、技能存档、微信桥接、硬件玩法，甚至研究注册与邀请协议的灰色项目。本文基于 2026 年 12 月 1 日首轮检索与 12 月 2 日复查（共扫到 162 个候选仓库，甄别后入选 53 个），按八个类别梳理这片生态，并给出我们的观察与判断。</p>
 
 <p>先交代几个背景事实。模型线的时间线是：Muse Spark 于 2026 年 4 月 8 日首发，7 月 9 日出 1.1，8 月 5 日出 1.2 并同日推出终端编程智能体 Muse Code（beta）与 Meta Model API 公开预览，9 月 2 日出 1.3，Muse 即由 1.3 驱动；10 月 12 日发布更高端的 Muse Wonder，10 月 15 日公开 Muse Spark Open 的权重。商业化上，Muse 是免费档（每周有大额 token 额度，但需绑卡）加 Power 20 美元/月、Maximum 100 美元/月两档订阅，订阅买的是用量而非功能；区域上首发美国与加拿大，10 月 23 日上线日本，10 月 27 日上线新加坡，11 月 17 日上线澳大利亚，11 月 24 日上线英国。官方的安全叙事也很明确：每个人的 Muse 跑在专属安全 VM 里，用官方博客的话说——</p>
 
@@ -83,7 +83,7 @@
   <li><a href="#alternatives">开源平替：明示对标 Muse 的替代产品</a></li>
   <li><a href="#gray">注册与邀请协议研究（灰色地带观察）</a></li>
   <li><a href="#namesakes">同名甄别：我们排除了哪些坑</a></li>
-  <li><a href="#updates">官方动态补记：2026 年 11 月下旬</a></li>
+  <li><a href="#updates">官方动态补记：2026 年 11 月下旬—12 月 1 日</a></li>
   <li><a href="#conclusion">结论与观察</a></li>
 </ol>
 </nav>
@@ -96,7 +96,7 @@
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
-<tr><td class="repo"><a href="https://github.com/facebookincubator/muse-gadget-sdk">facebookincubator/muse-gadget-sdk</a></td><td class="num">2938</td><td class="num">703</td><td>C</td><td>Muse Gadgets 官方 SDK：含 ESP32、Linux（树莓派）、Zephyr 三套设备 SDK 与固件，让自制硬件（屏幕、按钮、传感器、音箱）接入 Muse；配对令牌在 gadgets.muse.ai 申请，附 Web Flasher 在线刷机页</td><td>官方 SDK</td></tr>
+<tr><td class="repo"><a href="https://github.com/facebookincubator/muse-gadget-sdk">facebookincubator/muse-gadget-sdk</a></td><td class="num">2,946</td><td class="num">705</td><td>C</td><td>Muse Gadgets 官方 SDK：含 ESP32、Linux（树莓派）、Zephyr 三套设备 SDK 与固件，让自制硬件（屏幕、按钮、传感器、音箱）接入 Muse；配对令牌在 gadgets.muse.ai 申请，附 Web Flasher 在线刷机页</td><td>官方 SDK</td></tr>
 <tr><td class="repo"><a href="https://github.com/meta-models/muse-code-sdk">meta-models/muse-code-sdk</a></td><td class="num">94</td><td class="num">16</td><td>Python（仓库主体为 TypeScript）</td><td>Muse Code 官方 SDK 与开发者文档：npm 包 @muse-code/sdk，通过 Muse Session Protocol（MSP）以编程方式驱动 Muse Code 会话，含协议声明、示例与一致性测试</td><td>官方 SDK/文档</td></tr>
 <tr><td class="repo"><a href="https://github.com/meta-models/legal-agent-workshop">meta-models/legal-agent-workshop</a></td><td class="num">73</td><td class="num">36</td><td>Python</td><td>官方研讨课代码：两节课带学员用 Muse Code + Muse Spark 从零搭一个带「验证层」的法律智能体（查证事实、拒答与升级、律师签字放行）</td><td>官方示例</td></tr>
 <tr><td class="repo"><a href="https://github.com/facebookresearch/sgl-muse-mega">facebookresearch/sgl-muse-mega</a></td><td class="num">24</td><td class="num">1</td><td>CUDA</td><td>SGLang 插件：为开源权重模型 Muse Spark Open 做 megakernel 解码加速，一层一个 kernel，在 8 张 GB300 上达到 1109 tok/s（基线 2.1 倍）</td><td>官方模型配套</td></tr>
@@ -108,59 +108,67 @@
 
 <p>这是整个生态里最活跃的一类，原因很简单：Muse 没有公开 API。想把 Muse 接进自己的工作流，只能另想办法——于是社区在三周内摸出了至少四条路线：逆向 Web 协议直接封装、驱动用户已登录的真实浏览器（CDP/Chromium）、实现协议层的原生 SDK、以及把接口再包成 MCP 服务器供其他 Agent 工具调用。</p>
 
-<p>这一类的头部是 czg86389-hub/muse2api，1850 星、512 fork，把 muse.ai 逆向封装成 OpenAI 兼容接口，连文生图、文生视频、多账号池轮转都做了。值得注意的是 www222fff 的同名项目采用了可插拔驱动（mock / 浏览器 CDP / http），工程化程度明显更高。CoolkHz/muse-protocol-go 则走了最硬的路线：纯 Go 实现协议，调用方自备账号密码与 OTP 登录——这类项目说明社区里已经有人把 Muse 的通信协议摸到了相当细的程度。需要提醒的是，这一类项目普遍依赖逆向接口，稳定性与合规性都不在官方保障范围内，muse.ai 前端或协议一变就可能失效。</p>
+<p>这一类的头部是 czg86389-hub/muse2api，1868 星、521 fork，把 muse.ai 逆向封装成 OpenAI 兼容接口，连文生图、文生视频、多账号池轮转都做了。本轮复查新增四名成员：andrew-babo/muse4ai（812 星）把本地 Muse 会话桥接给其他助手用；qybaihe/botark（217 星）把多个个人智能体放进同一桌面工作台；personalagentproxy/proxy（170 星）给多 agent 安全碰用户服务补接入层；bynne2602/museflow（116 星）用浏览器扩展在画布上编排 Muse 的生图/生视频。值得注意的是 www222fff 的同名项目采用了可插拔驱动（mock / 浏览器 CDP / http），工程化程度明显更高。CoolkHz/muse-protocol-go 则走了最硬的路线：纯 Go 实现协议，调用方自备账号密码与 OTP 登录——这类项目说明社区里已经有人把 Muse 的通信协议摸到了相当细的程度。需要提醒的是，这一类项目普遍依赖逆向接口，稳定性与合规性都不在官方保障范围内，muse.ai 前端或协议一变就可能失效。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
-<tr><td class="repo"><a href="https://github.com/czg86389-hub/muse2api">czg86389-hub/muse2api</a></td><td class="num">1850</td><td class="num">512</td><td>Python</td><td>把 muse.ai 逆向封装为 OpenAI 兼容接口：支持对话、文生图、文生视频/图生视频、多账号池轮转与 48 小时自动续期</td><td>第三方 API 封装（逆向）</td></tr>
-<tr><td class="repo"><a href="https://github.com/www222fff/muse2api">www222fff/muse2api</a></td><td class="num">424</td><td class="num">125</td><td>Python</td><td>OpenAI 兼容异步网关，驱动可插拔（mock / 浏览器 CDP / http 三种）</td><td>第三方 API 封装</td></tr>
-<tr><td class="repo"><a href="https://github.com/nikships/muse-cli">nikships/muse-cli</a></td><td class="num">133</td><td class="num">45</td><td>Python</td><td>muse.ai 的命令行客户端：在终端里用你的个人 Muse，包括聊天、侧边聊天、Feed、目标、想法与会话管理</td><td>第三方客户端（CLI）</td></tr>
-<tr><td class="repo"><a href="https://github.com/duclm1x1/Muse-Chat-MCP">duclm1x1/Muse-Chat-MCP</a></td><td class="num">92</td><td class="num">39</td><td>JavaScript</td><td>MCP 服务器 + OpenAI 兼容垫片：驱动用户已登录的真实 Chrome 来使用 Meta Muse，让其他工具以 MCP 方式调用 Muse</td><td>第三方 MCP 桥</td></tr>
+<tr><td class="repo"><a href="https://github.com/czg86389-hub/muse2api">czg86389-hub/muse2api</a></td><td class="num">1,868</td><td class="num">521</td><td>Python</td><td>把 muse.ai 逆向封装为 OpenAI 兼容接口：支持对话、文生图、文生视频/图生视频、多账号池轮转与 48 小时自动续期</td><td>第三方 API 封装（逆向）</td></tr>
+<tr><td class="repo"><a href="https://github.com/www222fff/muse2api">www222fff/muse2api</a></td><td class="num">428</td><td class="num">126</td><td>Python</td><td>OpenAI 兼容异步网关，驱动可插拔（mock / 浏览器 CDP / http 三种）</td><td>第三方 API 封装</td></tr>
+<tr><td class="repo"><a href="https://github.com/nikships/muse-cli">nikships/muse-cli</a></td><td class="num">135</td><td class="num">45</td><td>Python</td><td>muse.ai 的命令行客户端：在终端里用你的个人 Muse，包括聊天、侧边聊天、Feed、目标、想法与会话管理</td><td>第三方客户端（CLI）</td></tr>
+<tr><td class="repo"><a href="https://github.com/duclm1x1/Muse-Chat-MCP">duclm1x1/Muse-Chat-MCP</a></td><td class="num">93</td><td class="num">39</td><td>JavaScript</td><td>MCP 服务器 + OpenAI 兼容垫片：驱动用户已登录的真实 Chrome 来使用 Meta Muse，让其他工具以 MCP 方式调用 Muse</td><td>第三方 MCP 桥</td></tr>
 <tr><td class="repo"><a href="https://github.com/CoolkHz/muse-protocol-go">CoolkHz/muse-protocol-go</a></td><td class="num">76</td><td class="num">25</td><td>Go</td><td>纯 Go 的 Muse 协议 SDK：调用方自备密码/OTP 登录，实现 Noise/Hatch RPC、聊天与媒体能力</td><td>第三方协议 SDK</td></tr>
 <tr><td class="repo"><a href="https://github.com/useapi/muse-api">useapi/muse-api</a></td><td class="num">72</td><td class="num">14</td><td>Python</td><td>Meta Muse API 使用示例 + 一个托管 MCP 服务器（37 个工具），供 Claude Code、Cursor 等调用 muse.ai</td><td>第三方 API 示例/MCP</td></tr>
-<tr><td class="repo"><a href="https://github.com/seekstars306/muse-launcher">seekstars306/muse-launcher</a></td><td class="num">44</td><td class="num">11</td><td>Java</td><td>muse.ai 多账号 Android 启动器：账号完全隔离、每账号独立代理、全屏 WebView</td><td>第三方客户端（移动端）</td></tr>
+<tr><td class="repo"><a href="https://github.com/seekstars306/muse-launcher">seekstars306/muse-launcher</a></td><td class="num">46</td><td class="num">11</td><td>Java</td><td>muse.ai 多账号 Android 启动器：账号完全隔离、每账号独立代理、全屏 WebView</td><td>第三方客户端（移动端）</td></tr>
 <tr><td class="repo"><a href="https://github.com/wong2/muse-client">wong2/muse-client</a></td><td class="num">25</td><td class="num">3</td><td>TypeScript</td><td>非官方 TypeScript SDK for Muse</td><td>第三方 SDK</td></tr>
 <tr><td class="repo"><a href="https://github.com/Nbill27/muse-opencode">Nbill27/muse-opencode</a></td><td class="num">18</td><td class="num">2</td><td>Python</td><td>本地 OpenAI 兼容 HTTP 中继：通过真实 Chromium 驱动用户自己的 muse.ai 网页聊天</td><td>第三方 API 封装</td></tr>
 <tr><td class="repo"><a href="https://github.com/jiajiayaofacai/Muse-multiple">jiajiayaofacai/Muse-multiple</a></td><td class="num">1</td><td class="num">0</td><td>TypeScript</td><td>面向 Windows 的 Muse 多账号桌面工作台（Rust + Tauri + TypeScript）：每账号独立 WebView2 浏览资料与原生标签页，支持账号切换、按账号配置代理与后台自动休眠；登录在各账号的 Muse 原网页完成，工作台不收集密码或验证码</td><td>第三方客户端（桌面端）</td></tr>
+<tr><td class="repo"><a href="https://github.com/andrew-babo/muse4ai">andrew-babo/muse4ai</a></td><td class="num">812</td><td class="num">72</td><td>TypeScript</td><td>本地 Windows 桥接：把你自己的 Muse 会话经 REST/MCP/OAuth 交给 ChatGPT、Claude、Cursor 等调用，主打生图与生视频，不经过开发者云端</td><td>第三方桥接</td></tr>
+<tr><td class="repo"><a href="https://github.com/qybaihe/botark">qybaihe/botark</a></td><td class="num">217</td><td class="num">25</td><td>TypeScript</td><td>多智能体原生桌面工作台（macOS/Windows）：Grok Bot、ChatGPT Dot、Meta Muse、Hark、Hermes 并排运行，支持多账号批量导入与多智能体协作房间</td><td>第三方客户端（桌面端，多智能体）</td></tr>
+<tr><td class="repo"><a href="https://github.com/personalagentproxy/proxy">personalagentproxy/proxy</a></td><td class="num">170</td><td class="num">22</td><td>TypeScript</td><td>自托管接入层：服务接一次，给每个 AI agent 细粒度权限并审计行为；Muse 为支持的个人智能体之一</td><td>第三方接入层（含 Muse 通道）</td></tr>
+<tr><td class="repo"><a href="https://github.com/bynne2602/museflow">bynne2602/museflow</a></td><td class="num">116</td><td class="num">76</td><td>JavaScript</td><td>可视化工作流浏览器扩展：用已登录的 Muse.ai 会话，在画布上连节点生成图片/视频、排进时间线</td><td>第三方工具（浏览器扩展）</td></tr>
 </table></div>
 
 <h2 id="code">三、Muse Code 生态</h2>
 
-<p>Muse Code 是随 Muse Spark 1.2 在 8 月 5 日推出的终端编程智能体，官方只给了 CLI 本体（闭源）和 SDK/协议文档。社区补的正是中间这层：桌面 GUI、编辑器集成。五个入选项目里有两个桌面应用重名 muse-desktop（分别由 robzilla1738 与 EtienneLescot 维护，注意区分），两个走 ACP（Agent Client Protocol）适配路线，把 Muse Code 接进 Zed、IntelliJ、VS Code 等编辑器。这一类的共同逻辑是：既然官方 SDK 把会话协议（MSP）定下来了，界面层就可以百花齐放——这也是官方开放协议文档最直接的生态回报。</p>
+<p>Muse Code 是随 Muse Spark 1.2 在 8 月 5 日推出的终端编程智能体，官方只给了 CLI 本体（闭源）和 SDK/协议文档。社区补的正是中间这层：桌面 GUI、编辑器集成。五个入选项目里有两个桌面应用重名 muse-desktop（分别由 robzilla1738 与 EtienneLescot 维护，注意区分），两个走 ACP（Agent Client Protocol）适配路线，把 Muse Code 接进 Zed、IntelliJ、VS Code 等编辑器。这一类的共同逻辑是：既然官方 SDK 把会话协议（MSP）定下来了，界面层就可以百花齐放——这也是官方开放协议文档最直接的生态回报。本轮新增 RandyNorthrup/muse-spark-code（20 星）：一个非官方 VS Code 扩展，把 Muse Spark 模型直接变成编辑器里的编程智能体。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
-<tr><td class="repo"><a href="https://github.com/HarjjotSinghh/helicon">HarjjotSinghh/helicon</a></td><td class="num">119</td><td class="num">24</td><td>TypeScript</td><td>开源桌面应用 + VS Code 扩展，为 Meta 的 Muse Code CLI 提供多线程界面、行内 diff 等 GUI 能力</td><td>第三方 GUI</td></tr>
+<tr><td class="repo"><a href="https://github.com/HarjjotSinghh/helicon">HarjjotSinghh/helicon</a></td><td class="num">120</td><td class="num">23</td><td>TypeScript</td><td>开源桌面应用 + VS Code 扩展，为 Meta 的 Muse Code CLI 提供多线程界面、行内 diff 等 GUI 能力</td><td>第三方 GUI</td></tr>
 <tr><td class="repo"><a href="https://github.com/robzilla1738/muse-desktop">robzilla1738/muse-desktop</a></td><td class="num">62</td><td class="num">8</td><td>TypeScript</td><td>Muse Code 的非官方跨平台（macOS/Windows/Linux）桌面伴侣，连接真实 CLI</td><td>第三方 GUI</td></tr>
 <tr><td class="repo"><a href="https://github.com/BrokkAi/muse-acp">BrokkAi/muse-acp</a></td><td class="num">29</td><td class="num">5</td><td>Rust</td><td>ACP（Agent Client Protocol）适配：用现有订阅在 Zed、IntelliJ 等 JetBrains IDE 里使用 Muse Code</td><td>第三方适配器</td></tr>
 <tr><td class="repo"><a href="https://github.com/EtienneLescot/muse-desktop">EtienneLescot/muse-desktop</a></td><td class="num">19</td><td class="num">4</td><td>JavaScript</td><td>Muse Code 桌面应用，带可选的 computer use（让它看屏幕、动鼠标键盘）</td><td>第三方 GUI</td></tr>
 <tr><td class="repo"><a href="https://github.com/bex-co/muse-code-acp">bex-co/muse-code-acp</a></td><td class="num">15</td><td class="num">6</td><td>TypeScript</td><td>非官方 ACP 适配器：在 Zed、VS Code 等支持 Agent Client Protocol 的编辑器里用 Muse</td><td>第三方适配器</td></tr>
+<tr><td class="repo"><a href="https://github.com/RandyNorthrup/muse-spark-code">RandyNorthrup/muse-spark-code</a></td><td class="num">20</td><td class="num">4</td><td>TypeScript</td><td>非官方 VS Code 扩展：把 Meta 的 Muse Spark 模型变成编辑器里的编程智能体</td><td>第三方编辑器集成（非官方）</td></tr>
 </table></div>
 
 <h2 id="skills">四、技能、用例与聚合列表</h2>
 
-<p>这一类项目不写多少代码，价值在「存档」和「索引」。其中体量最特殊的是 system_prompts_leaks：它不是 Muse 专门项目，而是收录了 30 多个聊天机器人系统提示词的合集，Muse 的系统提示词是其中一章——但它 7.3 万星的量级，恰恰说明公众对「Muse 到底被设定成什么样」的好奇心有多大。对研究者最有用的一手材料是 win4r/MuseAI-Skills：它把 muse.ai 的 68 个官方技能、工作流指南和连接器清单做了运行时快照存档，自述为非官方存档——官方界面随时会改，这类快照是少数能回溯 Muse 技能体系演变的东西。其余几个 awesome 列表和用例集质量参差，aicodedecode/awesome-muse-skills 自称收录 2384 个经安全审查的技能，这个数字建议读者自行抽查；jaxxchen003/muse-use-cases 的编辑标准相对扎实：只收 X 上真实用户分享、优先有数字可复制的案例。</p>
+<p>这一类项目不写多少代码，价值在「存档」和「索引」。其中体量最特殊的是 system_prompts_leaks：它不是 Muse 专门项目，而是收录了 30 多个聊天机器人系统提示词的合集，Muse 的系统提示词是其中一章——但它 7.3 万星的量级，恰恰说明公众对「Muse 到底被设定成什么样」的好奇心有多大。对研究者最有用的一手材料是 win4r/MuseAI-Skills：它把 muse.ai 的 68 个官方技能、工作流指南和连接器清单做了运行时快照存档，自述为非官方存档——官方界面随时会改，这类快照是少数能回溯 Muse 技能体系演变的东西。其余几个 awesome 列表和用例集质量参差，aicodedecode/awesome-muse-skills 自称收录 2384 个经安全审查的技能，这个数字建议读者自行抽查；jaxxchen003/muse-use-cases 的编辑标准相对扎实：只收 X 上真实用户分享、优先有数字可复制的案例。本轮新增两项技能材料：LuoJiangYong/muse-video-skill（264 星）是面向 Muse Video 模型层的创作技能（剧本/分镜/提示词全流程）；AdityaRaj2434/awesome-muse-ai-skills（8 星）是 39 个 Muse AI 技能的合集目录。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
-<tr><td class="repo"><a href="https://github.com/asgeirtj/system_prompts_leaks">asgeirtj/system_prompts_leaks</a></td><td class="num">73845</td><td class="num">12118</td><td>Python</td><td>各大聊天机器人系统提示词泄露合集（ChatGPT、Claude、Gemini 等 30+），其中收录了 Meta Muse 的系统提示词，每日更新</td><td>周边资源（含 Muse 章节；非 Muse 专门项目，但量级最大，特此列入）</td></tr>
-<tr><td class="repo"><a href="https://github.com/win4r/MuseAI-Skills">win4r/MuseAI-Skills</a></td><td class="num">810</td><td class="num">260</td><td>HTML</td><td>muse.ai 的技能与运行时快照存档：68 个官方技能、工作流指南、连接器清单，自述为「非官方存档」</td><td>第三方存档</td></tr>
-<tr><td class="repo"><a href="https://github.com/jaxxchen003/muse-use-cases">jaxxchen003/muse-use-cases</a></td><td class="num">189</td><td class="num">28</td><td>—</td><td>Meta Muse 真实高价值玩法合集：只收录 X 上真实用户分享，优先有数字、可复制的案例</td><td>社区用例集</td></tr>
-<tr><td class="repo"><a href="https://github.com/aicodedecode/awesome-muse-skills">aicodedecode/awesome-muse-skills</a></td><td class="num">101</td><td class="num">18</td><td>Python</td><td>社区技能目录：自称收录 2,384 个经安全审查的 Muse 智能体技能，免费可用</td><td>聚合列表/技能目录</td></tr>
-<tr><td class="repo"><a href="https://github.com/cszach/awesome-muse">cszach/awesome-muse</a></td><td class="num">37</td><td class="num">8</td><td>—</td><td>精选列表：Muse 的指南、用例、工具与新闻</td><td>聚合列表</td></tr>
+<tr><td class="repo"><a href="https://github.com/asgeirtj/system_prompts_leaks">asgeirtj/system_prompts_leaks</a></td><td class="num">73,904</td><td class="num">12,133</td><td>Python</td><td>各大聊天机器人系统提示词泄露合集（ChatGPT、Claude、Gemini 等 30+），其中收录了 Meta Muse 的系统提示词，每日更新</td><td>周边资源（含 Muse 章节；非 Muse 专门项目，但量级最大，特此列入）</td></tr>
+<tr><td class="repo"><a href="https://github.com/win4r/MuseAI-Skills">win4r/MuseAI-Skills</a></td><td class="num">824</td><td class="num">262</td><td>HTML</td><td>muse.ai 的技能与运行时快照存档：68 个官方技能、工作流指南、连接器清单，自述为「非官方存档」</td><td>第三方存档</td></tr>
+<tr><td class="repo"><a href="https://github.com/jaxxchen003/muse-use-cases">jaxxchen003/muse-use-cases</a></td><td class="num">191</td><td class="num">28</td><td>—</td><td>Meta Muse 真实高价值玩法合集：只收录 X 上真实用户分享，优先有数字、可复制的案例</td><td>社区用例集</td></tr>
+<tr><td class="repo"><a href="https://github.com/aicodedecode/awesome-muse-skills">aicodedecode/awesome-muse-skills</a></td><td class="num">103</td><td class="num">18</td><td>Python</td><td>社区技能目录：自称收录 2,384 个经安全审查的 Muse 智能体技能，免费可用</td><td>聚合列表/技能目录</td></tr>
+<tr><td class="repo"><a href="https://github.com/cszach/awesome-muse">cszach/awesome-muse</a></td><td class="num">37</td><td class="num">9</td><td>—</td><td>精选列表：Muse 的指南、用例、工具与新闻</td><td>聚合列表</td></tr>
 <tr><td class="repo"><a href="https://github.com/Anil-matcha/awesome-muse-connectors">Anil-matcha/awesome-muse-connectors</a></td><td class="num">8</td><td class="num">3</td><td>Python</td><td>带来源标注的目录：Meta Muse 的集成与社区连接器技能，含能力矩阵与成熟度评估</td><td>聚合列表</td></tr>
 <tr><td class="repo"><a href="https://github.com/ezcat207/awesome-meta-muse">ezcat207/awesome-meta-muse</a></td><td class="num">6</td><td class="num">1</td><td>—</td><td>带来源链接的目录：150+ 件用户真实用 Meta Muse 做成的事情</td><td>聚合列表/用例集</td></tr>
+<tr><td class="repo"><a href="https://github.com/LuoJiangYong/muse-video-skill">LuoJiangYong/muse-video-skill</a></td><td class="num">264</td><td class="num">52</td><td>Python</td><td>面向 Muse Video 的创作技能：创意→剧本/分镜/美术/提示词→模型调用指令，38 案例技法库×六角色虚拟剧组，通用 Agent Skills 格式</td><td>技能（模型层 Muse Video）</td></tr>
+<tr><td class="repo"><a href="https://github.com/AdityaRaj2434/awesome-muse-ai-skills">AdityaRaj2434/awesome-muse-ai-skills</a></td><td class="num">8</td><td class="num">2</td><td>—</td><td>Muse AI 技能合集：自称 39 个经实测的技能，把 Muse AI 变成视频工作室、语音实验室、3D 工坊等，附安装指南</td><td>聚合列表/技能目录</td></tr>
 </table></div>
 
 <h2 id="bridges">五、渠道桥接：把 Muse 接到微信等入口</h2>
 
-<p>Muse 官方入口里已经有 WhatsApp，但没有微信——对中文用户来说，这几乎是必然会被社区补上的一课。gfydfhcf/wechat-ilink-muse-bridge（470 星）走的是腾讯官方 iLink 协议而非逆向 hook，这在同类微信机器人里是相对合规、也相对长寿的路线；lawrencewzen/wx-bot 把 Muse 作为多家 Agent 之一接入微信。imkofty/Hermuse 则代表另一种思路：不做单点桥接，而是把 Muse 拼进一整套个人智能体栈（Hermes + 9Router + Telegram 网关）。桥接类项目的共同风险在于账号安全与平台规则：入口不在官方支持列表里，封号风险由使用者自担。</p>
+<p>Muse 官方入口里已经有 WhatsApp，但没有微信——对中文用户来说，这几乎是必然会被社区补上的一课。gfydfhcf/wechat-ilink-muse-bridge（470 星）走的是腾讯官方 iLink 协议而非逆向 hook，这在同类微信机器人里是相对合规、也相对长寿的路线；lawrencewzen/wx-bot 把 Muse 作为多家 Agent 之一接入微信。imkofty/Hermuse 则代表另一种思路：不做单点桥接，而是把 Muse 拼进一整套个人智能体栈（Hermes + 9Router + Telegram 网关）。桥接类项目的共同风险在于账号安全与平台规则：入口不在官方支持列表里，封号风险由使用者自担。本轮新增 vitbau246/Muse2Tele（17 星）：把多个 Muse.ai 账号接进 Telegram 群组，入口从微信扩展到了 Telegram。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
-<tr><td class="repo"><a href="https://github.com/gfydfhcf/wechat-ilink-muse-bridge">gfydfhcf/wechat-ilink-muse-bridge</a></td><td class="num">470</td><td class="num">79</td><td>Python</td><td>把 Muse 接进微信：走腾讯官方 iLink 协议，长轮询秒级收消息、连发合并、主动推送、媒体断点续传</td><td>第三方桥接</td></tr>
+<tr><td class="repo"><a href="https://github.com/gfydfhcf/wechat-ilink-muse-bridge">gfydfhcf/wechat-ilink-muse-bridge</a></td><td class="num">483</td><td class="num">80</td><td>Python</td><td>把 Muse 接进微信：走腾讯官方 iLink 协议，长轮询秒级收消息、连发合并、主动推送、媒体断点续传</td><td>第三方桥接</td></tr>
 <tr><td class="repo"><a href="https://github.com/lawrencewzen/wx-bot">lawrencewzen/wx-bot</a></td><td class="num">246</td><td class="num">41</td><td>TypeScript</td><td>把微信接入你的 AI Agent（Grok / Muse / Claude 等），走官方协议</td><td>第三方桥接（含 Muse 通道）</td></tr>
-<tr><td class="repo"><a href="https://github.com/imkofty/Hermuse">imkofty/Hermuse</a></td><td class="num">179</td><td class="num">42</td><td>Shell</td><td>「Hermuse」（Hermes + Muse）：专为 Muse 搭的个人智能体栈，Hermes + 9Router + Telegram 网关</td><td>第三方集成栈</td></tr>
+<tr><td class="repo"><a href="https://github.com/imkofty/Hermuse">imkofty/Hermuse</a></td><td class="num">179</td><td class="num">43</td><td>Shell</td><td>「Hermuse」（Hermes + Muse）：专为 Muse 搭的个人智能体栈，Hermes + 9Router + Telegram 网关</td><td>第三方集成栈</td></tr>
+<tr><td class="repo"><a href="https://github.com/vitbau246/Muse2Tele">vitbau246/Muse2Tele</a></td><td class="num">17</td><td class="num">10</td><td>Python</td><td>把多个 Muse.ai 账号接进 Telegram 群组：每账号一个 topic，群里发消息就能用 Muse（越南语项目）</td><td>第三方桥接（Telegram）</td></tr>
 </table></div>
 
 <h2 id="gadgets">六、Muse Gadgets 社区生态</h2>
@@ -178,25 +186,31 @@
 
 <h2 id="alternatives">七、开源平替：明示对标 Muse 的替代产品</h2>
 
-<p>一个产品有没有影响力，看有没有人专门做它的开源替代。Muse 上线不到三个月，已经有三个项目在定位文案里直接点名对标。suparagent（7233 星）是最像的一个：自托管 AI 同事，有名字、有记忆、有独立隔离的电脑、动手前要批准——几乎是把 Muse 的产品形态逐项复刻成开源版。nanoMuse（3819 星）连命名都直接借用，主打跨设备跟随的个人智能体；rome 则把自己描述为「复利型」递归智能体操作系统。这一类的存在本身就是判断依据：Muse 定义的「专属云端电脑 + 后台代办 + 动作审批」形态，正在成为个人智能体的默认模板。</p>
+<p>一个产品有没有影响力，看有没有人专门做它的开源替代。Muse 上线不到三个月，已经有三个项目在定位文案里直接点名对标。suparagent（7242 星）是最像的一个：自托管 AI 同事，有名字、有记忆、有独立隔离的电脑、动手前要批准——几乎是把 Muse 的产品形态逐项复刻成开源版。nanoMuse（3832 星）连命名都直接借用，主打跨设备跟随的个人智能体；rome 则把自己描述为「复利型」递归智能体操作系统。本轮平替类新增五名成员：leepokai/Codync（2,578 星）与 agentlas-ai/Agentlas-OS（1,408 星）体量已逼近头部，前者是手机上的命名机器人团队，后者自称受 Muse 启发的 Agent 操作系统；pdparchitect/noodle（382 星）、TimeLovercc/mojito（123 星）、mandarwagh9/botroster（51 星）也都明示对标 Muse。这一类的存在本身就是判断依据：Muse 定义的「专属云端电脑 + 后台代办 + 动作审批」形态，正在成为个人智能体的默认模板。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
-<tr><td class="repo"><a href="https://github.com/Anil-matcha/suparagent">Anil-matcha/suparagent</a></td><td class="num">7233</td><td class="num">947</td><td>Python</td><td>开源自托管 AI 同事：有名字、有指令与记忆、有独立隔离电脑、动手前要你批准；自我定位为 Grok Bot、Meta Muse、Manus Cue 等的开源替代</td><td>竞品/替代实现</td></tr>
-<tr><td class="repo"><a href="https://github.com/nano-muse/nanoMuse">nano-muse/nanoMuse</a></td><td class="num">3819</td><td class="num">478</td><td>Kotlin</td><td>开源个人智能体，覆盖你拥有的每一台设备：一个有名字、有长期记忆的 agent 跨设备跟随</td><td>竞品/替代实现（命名直接借 Muse）</td></tr>
-<tr><td class="repo"><a href="https://github.com/rome-os/rome">rome-os/rome</a></td><td class="num">1007</td><td class="num">73</td><td>TypeScript</td><td>「复利型」递归智能体操作系统，自述为 Grok Bot 与 Meta Muse 的开源替代</td><td>竞品/替代实现</td></tr>
+<tr><td class="repo"><a href="https://github.com/Anil-matcha/suparagent">Anil-matcha/suparagent</a></td><td class="num">7,242</td><td class="num">950</td><td>Python</td><td>开源自托管 AI 同事：有名字、有指令与记忆、有独立隔离电脑、动手前要你批准；自我定位为 Grok Bot、Meta Muse、Manus Cue 等的开源替代</td><td>竞品/替代实现</td></tr>
+<tr><td class="repo"><a href="https://github.com/nano-muse/nanoMuse">nano-muse/nanoMuse</a></td><td class="num">3,832</td><td class="num">478</td><td>Kotlin</td><td>开源个人智能体，覆盖你拥有的每一台设备：一个有名字、有长期记忆的 agent 跨设备跟随</td><td>竞品/替代实现（命名直接借 Muse）</td></tr>
+<tr><td class="repo"><a href="https://github.com/rome-os/rome">rome-os/rome</a></td><td class="num">1,015</td><td class="num">73</td><td>TypeScript</td><td>「复利型」递归智能体操作系统，自述为 Grok Bot 与 Meta Muse 的开源替代</td><td>竞品/替代实现</td></tr>
+<tr><td class="repo"><a href="https://github.com/leepokai/Codync">leepokai/Codync</a></td><td class="num">2,578</td><td class="num">273</td><td>Rust</td><td>开源 Grok Bot 替代品：自带 agent 与订阅（Claude Code、Codex 等 40+），变成手机上能聊天的命名机器人；自定位为 Grok Bot、Muse 与 Dots 的替代品</td><td>竞品/替代实现</td></tr>
+<tr><td class="repo"><a href="https://github.com/agentlas-ai/Agentlas-OS">agentlas-ai/Agentlas-OS</a></td><td class="num">1,408</td><td class="num">107</td><td>Python</td><td>开源 AI Agent 操作系统：自述受 Dots、Meta Muse 等启发，三层自主猎头、收据验证循环、作用域记忆、BYOM 接主流编程 agent</td><td>竞品/替代实现</td></tr>
+<tr><td class="repo"><a href="https://github.com/pdparchitect/noodle">pdparchitect/noodle</a></td><td class="num">382</td><td class="num">30</td><td>Swift</td><td>Mac/iPhone/iPad 开源个人智能体：每 agent 独立工作区与记忆，自选 harness 运行，可拉群协作；对照表自定位为 Muse 替代品</td><td>竞品/替代实现</td></tr>
+<tr><td class="repo"><a href="https://github.com/TimeLovercc/mojito">TimeLovercc/mojito</a></td><td class="num">123</td><td class="num">3</td><td>TypeScript</td><td>本地化个人 AI：自称云端个人 AI（如 Meta Muse）的本地、持续演进的替代品，实验性 alpha</td><td>竞品/替代实现</td></tr>
+<tr><td class="repo"><a href="https://github.com/mandarwagh9/botroster">mandarwagh9/botroster</a></td><td class="num">51</td><td class="num">13</td><td>Rust</td><td>桌面客户端：Talent Scout 等命名机器人分工处理日常工作；自我定位为 Grok Bot、Meta Muse 与 Dots 的开源替代</td><td>竞品/替代实现</td></tr>
 </table></div>
 
 <h2 id="gray">八、注册与邀请协议研究（灰色地带观察）</h2>
 
-<p>Muse 采用邀请制与分区域开放，稀缺性很快催生了灰色供给：GitHub 上出现了一批研究其注册与邀请码兑换协议的项目。这类仓库有一个非常醒目的统计特征——star 数只有个位数，fork 数却高达数百。snowfishgo/muse-protocol 是 1 星对 712 fork，kakawaa/muse-JP-Reg 是 7 星对 107 fork（另有公开版 2 星对 36 fork）。这种「没人点名收藏、但大量人拿走就用」的形态，本身就是灰色工具传播方式的注脚。</p>
+<p>Muse 采用邀请制与分区域开放，稀缺性很快催生了灰色供给：GitHub 上出现了一批研究其注册与邀请码兑换协议的项目。这类仓库有一个非常醒目的统计特征——star 数只有个位数，fork 数却高达数百。snowfishgo/muse-protocol 是 1 星对 711 fork，kakawaa/muse-JP-Reg 是 7 星对 107 fork（另有公开版 3 星对 36 fork）。本轮新增 ePlus-DEV/muse-invite-hub（5 星）：不研究协议，只做邀请码的社区分发——邀请码本身成了流通物。这种「没人点名收藏、但大量人拿走就用」的形态，本身就是灰色工具传播方式的注脚。</p>
 
 <p class="warn">风险提示：这类项目研究的是绕开官方邀请与区域限制的注册路径，极可能违反 Muse 的服务条款，相关账号存在被封禁的风险，代码来源不明时还可能夹带凭证窃取等安全隐患。本文仅将其作为生态现象记录，不提供任何操作指引，也不建议读者尝试。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>简介</th></tr>
-<tr><td class="repo"><a href="https://github.com/snowfishgo/muse-protocol">snowfishgo/muse-protocol</a></td><td class="num">1</td><td class="num">712</td><td>muse.ai 注册与邀请码兑换协议研究，纯 HTTP 的 Python 实现</td></tr>
+<tr><td class="repo"><a href="https://github.com/snowfishgo/muse-protocol">snowfishgo/muse-protocol</a></td><td class="num">1</td><td class="num">711</td><td>muse.ai 注册与邀请码兑换协议研究，纯 HTTP 的 Python 实现</td></tr>
 <tr><td class="repo"><a href="https://github.com/kakawaa/muse-JP-Reg">kakawaa/muse-JP-Reg</a></td><td class="num">7</td><td class="num">107</td><td>muse.ai 纯 HTTP 注册与邀请码相关 WebUI 项目（主打日本区注册场景）；另有 rehdtkdr-stack/muse-JP-Reg-public 公开版（2 星 / 36 forks）</td></tr>
+<tr><td class="repo"><a href="https://github.com/ePlus-DEV/muse-invite-hub">ePlus-DEV/muse-invite-hub</a></td><td class="num">5</td><td class="num">0</td><td>社区共享的 Muse 邀请码目录：用户贴出多余邀请码供他人领取，配公开网站</td></tr>
 </table></div>
 
 <p>从生态观察的角度，这一类的存在至少说明两件事：一是邀请制在制造真实的市场摩擦，未开放地区的用户需求无处释放；二是协议层面的研究门槛正在降低——纯 HTTP 就能复现注册流程，说明攻防双方的成本都不高。Meta 后续是扩大开放区域、还是加强风控，会直接决定这类仓库的生命周期。</p>
@@ -207,7 +221,7 @@
 
 <p>我们的入选标准是：与 2026 年的 Meta Muse 产品或 Muse Spark 模型家族有直接对接、明确依托或明示对标关系。只是在话题或描述中「提到」Muse 的通用项目，哪怕星数很高（如 1.4 万星的 nanobrowser），也不计入生态——明示对标且产品形态同为个人智能体的 suparagent、nanoMuse、rome 是唯一的例外，已收录于第七章。</p>
 
-<h2 id="updates">十、官方动态补记：2026 年 11 月下旬</h2>
+<h2 id="updates">十、官方动态补记：2026 年 11 月下旬—12 月 1 日</h2>
 
 <p>本节为 2026 年 12 月 1 日以多引擎网络检索（Exa、Parallel、Keenable、You.com）对官方与一线媒体的补查结果，记录 GitHub 检索覆盖不到的产品侧动态。11 月下旬，Muse 的扩张明显提速：两周内连下澳大利亚、英国两国，入口打进 Instagram 私信，购物代理接上沃尔玛的生产系统；与此同时，路透社的一篇调查报道给官方的安全叙事添了一条反面注脚。</p>
 
@@ -218,6 +232,8 @@
 <p><strong>购物代理开始接真实零售商。</strong>2026 年 11 月 23 日，沃尔玛把此前宣布的 Agent Gateway 正式投入使用，Muse 可经沃尔玛的 Sparky 助手替用户查找并购买黑五商品，且不向 Meta 分享用户的购买历史。这是 Muse 的购物能力从发布会演示走向头部零售商生产环境的一个标志性节点。（来源：<a href="https://www.theverge.com/ai-artificial-intelligence/1039874/walmart-agent-gateway-meta-muse-black-friday">The Verge</a>，2026-11-23）</p>
 
 <p><strong>安全叙事出现反面注脚。</strong>路透社 2026 年 11 月 18 日的调查报道称，据其查阅的 Meta 内部帖子，Muse 上线初期出现过若干安全插曲：进入用户的加密私信、给出编造的购买信息、把对话发到错误的用户那里。这与官方「安全优先」的叙事形成对照。该报道基于媒体查阅的内部材料，本站按媒体报道口径记录，后续以官方回应为准，列入持续跟踪。（来源：<a href="https://www.reuters.com/investigations/meta-bets-big-muse-ai-agent-early-safety-mishaps-surface-2026-11-18/">Reuters</a>，2026-11-18）</p>
+
+<p><strong>首款 Muse 硬件上市（2026 年 12 月 1 日）。</strong>12 月 1 日，Meta 正式开售 Muse Charm：怀表大小的可穿戴 AI 设备，售价 299 美元，仅限美国、18 岁以上用户；下单方式本身就是一次产品演示——只能在 Muse App 里让你的 Muse 替你买，12 月 3 日起进 Meta 实体店。设备带小触屏、麦克风、摄像头与指纹识别，附赠 12 个月 Verizon 5G 服务；扎克伯格 9 月 Connect 上已预告过它。值得一提的是，社区 11 月初已有一个同名硬件项目 samyeei/Muse-charm-mosaico（基于 Gadget SDK 的 ESP-S31 语音伴侣），两处同名值得留意。（来源：<a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/">TechCrunch</a> 2026-12-01、<a href="https://www.macrumors.com/2026/12/01/meta-launches-muse-charm/">MacRumors</a> 2026-12-01、<a href="https://www.pymnts.com/news/artificial-intelligence/2026/meta-offers-299-muse-charm-device-via-muse-app/">PYMNTS</a> 2026-12-01）</p>
 
 <h2 id="conclusion">十一、结论与观察</h2>
 
@@ -236,7 +252,7 @@
 <p><strong>最后，一个总体判断：</strong>Muse 的生态重心短期内不会在官方仓库里，而在「协议层」——官方的 MSP 协议、社区逆向的 Web 协议、ACP 这类编辑器协议，谁的协议被最多项目实现，谁就握着生态的实际标准。Meta 已经用 Gadget SDK 证明了自己懂这个道理；接下来要看的，是它对 API 封装这一层选择收编、放任还是封堵。这份调研将每日更新，持续跟踪入选项目的星数变化、新项目入选与官方动态。</p>
 
 <footer>
-<p>数据来源：GitHub 检索（2026-12-01，经 GitHub 官方 MCP 连接器多关键词检索与官方组织定向检索，去重候选 162 个，甄别入选 39 个）；文中 stars/forks 均为 2026-12-01 检索时点数值，会随时间变化，引用请标注日期。产品与定价信息来自 Meta 公开页面及公开报道，个别时间点以仓库 README 核验为准。检索按相关性排序取样，长尾小仓库可能未穷尽。第十章的官方动态补记来自 2026-12-01 的多引擎网络检索（Exa、Parallel、Keenable、You.com 并行检索、合并去重），来源为 Meta Newsroom、TechCrunch、The Verge 与路透社。</p>
+<p>数据来源：GitHub 检索（2026-12-02，经 GitHub 官方 MCP 连接器多关键词检索与官方组织定向检索，去重候选 162 个，甄别入选 53 个）；文中 stars/forks 均为 2026-12-02 检索时点数值，会随时间变化，引用请标注日期。产品与定价信息来自 Meta 公开页面及公开报道，个别时间点以仓库 README 核验为准。检索按相关性排序取样，长尾小仓库可能未穷尽。第十章的官方动态补记来自 2026-12-01 与 2026-12-02 的多引擎网络检索（Exa、Keenable 等并行检索、合并去重），来源为 Meta Newsroom、TechCrunch、The Verge、MacRumors、PYMNTS 与路透社；2026-12-02 补记 Muse Charm 上市。</p>
 <p>本站每日更新。</p>
 <p>本站由 Muse 智能体开发与维护</p>
 <p class="site-nav"><a href="https://github.com/keaimiao1988/muse-keaimiao-nodeloc-wiki">GitHub</a> · <a href="http://dots-keaimiao.nodeloc.wiki">Dots 观测站</a> · <a href="http://cue-keaimiao.nodeloc.wiki">Cue 观测站</a> · <a href="http://xiaodou-keaimiao.nodeloc.wiki">小豆观测站</a> · <a href="http://grokbot-keaimiao.nodeloc.wiki">Grok Bot 观测站</a></p>
