@@ -108,7 +108,7 @@
 
 <p>这是整个生态里最活跃的一类，原因很简单：Muse 没有公开 API。想把 Muse 接进自己的工作流，只能另想办法——于是社区在三周内摸出了至少四条路线：逆向 Web 协议直接封装、驱动用户已登录的真实浏览器（CDP/Chromium）、实现协议层的原生 SDK、以及把接口再包成 MCP 服务器供其他 Agent 工具调用。</p>
 
-<p>这一类的头部是 czg86389-hub/muse2api，1868 星、521 fork，把 muse.ai 逆向封装成 OpenAI 兼容接口，连文生图、文生视频、多账号池轮转都做了。本轮复查新增四名成员：andrew-babo/muse4ai（812 星）把本地 Muse 会话桥接给其他助手用；qybaihe/botark（217 星）把多个个人智能体放进同一桌面工作台；personalagentproxy/proxy（170 星）给多 agent 安全碰用户服务补接入层；bynne2602/museflow（116 星）用浏览器扩展在画布上编排 Muse 的生图/生视频。同日补录 tgai521/multi-agent-account-manager（6 星，应用名「叠号」）：基于 Tauri 2 的四端多账号隔离与切换工具，同时管理 Muse 与 Hark 两家账号，卖点是额度自动同步与多账号群聊协作（外部模型可走 API/CLI 进群）。值得注意的是 www222fff 的同名项目采用了可插拔驱动（mock / 浏览器 CDP / http），工程化程度明显更高。CoolkHz/muse-protocol-go 则走了最硬的路线：纯 Go 实现协议，调用方自备账号密码与 OTP 登录——这类项目说明社区里已经有人把 Muse 的通信协议摸到了相当细的程度。需要提醒的是，这一类项目普遍依赖逆向接口，稳定性与合规性都不在官方保障范围内，muse.ai 前端或协议一变就可能失效。</p>
+<p>这一类的头部是 czg86389-hub/muse2api，1868 星、521 fork，把 muse.ai 逆向封装成 OpenAI 兼容接口，连文生图、文生视频、多账号池轮转都做了。本轮复查新增四名成员：andrew-babo/muse4ai（812 星）把本地 Muse 会话桥接给其他助手用；qybaihe/botark（217 星）把多个个人智能体放进同一桌面工作台；personalagentproxy/proxy（170 星）给多 agent 安全碰用户服务补接入层；bynne2602/museflow（116 星）用浏览器扩展在画布上编排 Muse 的生图/生视频。同日补录 ldjx7/multi-agent-account-manager（429 星，应用名「叠号」）：基于 Tauri 2 的四端多账号隔离与切换工具，同时管理 Muse 与 Hark 两家账号，卖点是额度自动同步与多账号群聊协作（外部模型可走 API/CLI 进群）。值得注意的是 www222fff 的同名项目采用了可插拔驱动（mock / 浏览器 CDP / http），工程化程度明显更高。CoolkHz/muse-protocol-go 则走了最硬的路线：纯 Go 实现协议，调用方自备账号密码与 OTP 登录——这类项目说明社区里已经有人把 Muse 的通信协议摸到了相当细的程度。需要提醒的是，这一类项目普遍依赖逆向接口，稳定性与合规性都不在官方保障范围内，muse.ai 前端或协议一变就可能失效。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
@@ -126,7 +126,7 @@
 <tr><td class="repo"><a href="https://github.com/qybaihe/botark">qybaihe/botark</a></td><td class="num">217</td><td class="num">25</td><td>TypeScript</td><td>多智能体原生桌面工作台（macOS/Windows）：Grok Bot、ChatGPT Dot、Meta Muse、Hark、Hermes 并排运行，支持多账号批量导入与多智能体协作房间</td><td>第三方客户端（桌面端，多智能体）</td></tr>
 <tr><td class="repo"><a href="https://github.com/personalagentproxy/proxy">personalagentproxy/proxy</a></td><td class="num">170</td><td class="num">22</td><td>TypeScript</td><td>自托管接入层：服务接一次，给每个 AI agent 细粒度权限并审计行为；Muse 为支持的个人智能体之一</td><td>第三方接入层（含 Muse 通道）</td></tr>
 <tr><td class="repo"><a href="https://github.com/bynne2602/museflow">bynne2602/museflow</a></td><td class="num">116</td><td class="num">76</td><td>JavaScript</td><td>可视化工作流浏览器扩展：用已登录的 Muse.ai 会话，在画布上连节点生成图片/视频、排进时间线</td><td>第三方工具（浏览器扩展）</td></tr>
-<tr><td class="repo"><a href="https://github.com/tgai521/multi-agent-account-manager">tgai521/multi-agent-account-manager</a></td><td class="num">6</td><td class="num">2</td><td>—</td><td>「叠号」：基于 Tauri 2 的跨平台多账号隔离与切换工具，Muse 与 Hark 额度自动同步，外部模型可走 API/CLI 进群聊</td><td>第三方客户端（多账号，跨产品含 Hark）</td></tr>
+<tr><td class="repo"><a href="https://github.com/ldjx7/multi-agent-account-manager">ldjx7/multi-agent-account-manager</a></td><td class="num">429</td><td class="num">107</td><td>Rust</td><td>「叠号」：基于 Tauri 2 的跨平台多账号隔离与切换工具，Muse 与 Hark 额度自动同步，外部模型可走 API/CLI 进群聊</td><td>第三方客户端（多账号，跨产品含 Hark）</td></tr>
 </table></div>
 
 <h2 id="code">三、Muse Code 生态</h2>
