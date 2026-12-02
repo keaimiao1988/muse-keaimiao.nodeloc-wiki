@@ -63,7 +63,7 @@
 <a class="backlink" href="../index.html#card-meta-muse-ecosystem-2026-12-01">← 返回首页</a>
 
 <h1>GitHub 上的 Meta Muse 生态：一份开源项目调研</h1>
-<p class="meta">发布于 2026 年 12 月 1 日 · 最近更新：2026 年 12 月 2 日（新增 14 个项目，补记 Muse Charm 上市；同日补录 2 个 awesome 列表项目） · 调研范围：GitHub 公开仓库 · 入选项目 55 个（另附同名排除清单）</p>
+<p class="meta">发布于 2026 年 12 月 1 日 · 最近更新：2026 年 12 月 2 日（新增 14 个项目，补记 Muse Charm 上市；同日补录 2 个 awesome 列表项目；再补录用户抖音点名的 2 个项目） · 调研范围：GitHub 公开仓库 · 入选项目 57 个（另附同名排除清单）</p>
 
 <p class="lede">2026 年 9 月 8 日，Meta 发布了个人 AI 智能体 Muse：入口是 muse.ai、移动 App 与 WhatsApp，每位用户在 Meta 云端有一台专属虚拟机，关掉 App 之后它仍在后台替你发邮件、订行程、填表、购物，敏感动作要经过名为 Sentinel 的安全层放行。驱动它的是 Meta Superintelligence Labs 的 Muse Spark 1.3 模型。Muse 本体没有开源，Meta 只开放了设备 SDK、编程智能体的 SDK 与协议文档、以及开源权重模型的推理插件。然而产品上线后约三周，GitHub 上就长出了一整片社区生态：逆向封装的 API、命令行客户端、协议 SDK、技能存档、微信桥接、硬件玩法，甚至研究注册与邀请协议的灰色项目。本文基于 2026 年 12 月 1 日首轮检索与 12 月 2 日复查（共扫到 162 个候选仓库，甄别后入选 53 个），按八个类别梳理这片生态，并给出我们的观察与判断。</p>
 
@@ -108,7 +108,7 @@
 
 <p>这是整个生态里最活跃的一类，原因很简单：Muse 没有公开 API。想把 Muse 接进自己的工作流，只能另想办法——于是社区在三周内摸出了至少四条路线：逆向 Web 协议直接封装、驱动用户已登录的真实浏览器（CDP/Chromium）、实现协议层的原生 SDK、以及把接口再包成 MCP 服务器供其他 Agent 工具调用。</p>
 
-<p>这一类的头部是 czg86389-hub/muse2api，1868 星、521 fork，把 muse.ai 逆向封装成 OpenAI 兼容接口，连文生图、文生视频、多账号池轮转都做了。本轮复查新增四名成员：andrew-babo/muse4ai（812 星）把本地 Muse 会话桥接给其他助手用；qybaihe/botark（217 星）把多个个人智能体放进同一桌面工作台；personalagentproxy/proxy（170 星）给多 agent 安全碰用户服务补接入层；bynne2602/museflow（116 星）用浏览器扩展在画布上编排 Muse 的生图/生视频。值得注意的是 www222fff 的同名项目采用了可插拔驱动（mock / 浏览器 CDP / http），工程化程度明显更高。CoolkHz/muse-protocol-go 则走了最硬的路线：纯 Go 实现协议，调用方自备账号密码与 OTP 登录——这类项目说明社区里已经有人把 Muse 的通信协议摸到了相当细的程度。需要提醒的是，这一类项目普遍依赖逆向接口，稳定性与合规性都不在官方保障范围内，muse.ai 前端或协议一变就可能失效。</p>
+<p>这一类的头部是 czg86389-hub/muse2api，1868 星、521 fork，把 muse.ai 逆向封装成 OpenAI 兼容接口，连文生图、文生视频、多账号池轮转都做了。本轮复查新增四名成员：andrew-babo/muse4ai（812 星）把本地 Muse 会话桥接给其他助手用；qybaihe/botark（217 星）把多个个人智能体放进同一桌面工作台；personalagentproxy/proxy（170 星）给多 agent 安全碰用户服务补接入层；bynne2602/museflow（116 星）用浏览器扩展在画布上编排 Muse 的生图/生视频。同日补录 tgai521/multi-agent-account-manager（6 星，应用名「叠号」）：基于 Tauri 2 的四端多账号隔离与切换工具，同时管理 Muse 与 Hark 两家账号，卖点是额度自动同步与多账号群聊协作（外部模型可走 API/CLI 进群）。值得注意的是 www222fff 的同名项目采用了可插拔驱动（mock / 浏览器 CDP / http），工程化程度明显更高。CoolkHz/muse-protocol-go 则走了最硬的路线：纯 Go 实现协议，调用方自备账号密码与 OTP 登录——这类项目说明社区里已经有人把 Muse 的通信协议摸到了相当细的程度。需要提醒的是，这一类项目普遍依赖逆向接口，稳定性与合规性都不在官方保障范围内，muse.ai 前端或协议一变就可能失效。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
@@ -126,6 +126,7 @@
 <tr><td class="repo"><a href="https://github.com/qybaihe/botark">qybaihe/botark</a></td><td class="num">217</td><td class="num">25</td><td>TypeScript</td><td>多智能体原生桌面工作台（macOS/Windows）：Grok Bot、ChatGPT Dot、Meta Muse、Hark、Hermes 并排运行，支持多账号批量导入与多智能体协作房间</td><td>第三方客户端（桌面端，多智能体）</td></tr>
 <tr><td class="repo"><a href="https://github.com/personalagentproxy/proxy">personalagentproxy/proxy</a></td><td class="num">170</td><td class="num">22</td><td>TypeScript</td><td>自托管接入层：服务接一次，给每个 AI agent 细粒度权限并审计行为；Muse 为支持的个人智能体之一</td><td>第三方接入层（含 Muse 通道）</td></tr>
 <tr><td class="repo"><a href="https://github.com/bynne2602/museflow">bynne2602/museflow</a></td><td class="num">116</td><td class="num">76</td><td>JavaScript</td><td>可视化工作流浏览器扩展：用已登录的 Muse.ai 会话，在画布上连节点生成图片/视频、排进时间线</td><td>第三方工具（浏览器扩展）</td></tr>
+<tr><td class="repo"><a href="https://github.com/tgai521/multi-agent-account-manager">tgai521/multi-agent-account-manager</a></td><td class="num">6</td><td class="num">2</td><td>—</td><td>「叠号」：基于 Tauri 2 的跨平台多账号隔离与切换工具，Muse 与 Hark 额度自动同步，外部模型可走 API/CLI 进群聊</td><td>第三方客户端（多账号，跨产品含 Hark）</td></tr>
 </table></div>
 
 <h2 id="code">三、Muse Code 生态</h2>
@@ -145,7 +146,7 @@
 
 <h2 id="skills">四、技能、用例与聚合列表</h2>
 
-<p>这一类项目不写多少代码，价值在「存档」和「索引」。其中体量最特殊的是 system_prompts_leaks：它不是 Muse 专门项目，而是收录了 30 多个聊天机器人系统提示词的合集，Muse 的系统提示词是其中一章——但它 7.3 万星的量级，恰恰说明公众对「Muse 到底被设定成什么样」的好奇心有多大。对研究者最有用的一手材料是 win4r/MuseAI-Skills：它把 muse.ai 的 68 个官方技能、工作流指南和连接器清单做了运行时快照存档，自述为非官方存档——官方界面随时会改，这类快照是少数能回溯 Muse 技能体系演变的东西。其余几个 awesome 列表和用例集质量参差，aicodedecode/awesome-muse-skills 自称收录 2384 个经安全审查的技能，这个数字建议读者自行抽查；jaxxchen003/muse-use-cases 的编辑标准相对扎实：只收 X 上真实用户分享、优先有数字可复制的案例。本轮新增两项技能材料：LuoJiangYong/muse-video-skill（264 星）是面向 Muse Video 模型层的创作技能（剧本/分镜/提示词全流程）；AdityaRaj2434/awesome-muse-ai-skills（8 星）是 39 个 Muse AI 技能的合集目录。同日补录 imagineVid/Awesome-muse-video-prompts-and-skills（17 星）：面向模型层 Muse Video 的提示词库，每个案例保留创作者出处、完整提示词与可播放成片，并附时序一致性测试与多语言指南，此前仅作附注提及，本轮升格单列。</p>
+<p>这一类项目不写多少代码，价值在「存档」和「索引」。其中体量最特殊的是 system_prompts_leaks：它不是 Muse 专门项目，而是收录了 30 多个聊天机器人系统提示词的合集，Muse 的系统提示词是其中一章——但它 7.3 万星的量级，恰恰说明公众对「Muse 到底被设定成什么样」的好奇心有多大。对研究者最有用的一手材料是 win4r/MuseAI-Skills：它把 muse.ai 的 68 个官方技能、工作流指南和连接器清单做了运行时快照存档，自述为非官方存档——官方界面随时会改，这类快照是少数能回溯 Muse 技能体系演变的东西。其余几个 awesome 列表和用例集质量参差，aicodedecode/awesome-muse-skills 自称收录 2384 个经安全审查的技能，这个数字建议读者自行抽查；jaxxchen003/muse-use-cases 的编辑标准相对扎实：只收 X 上真实用户分享、优先有数字可复制的案例。本轮新增两项技能材料：LuoJiangYong/muse-video-skill（264 星）是面向 Muse Video 模型层的创作技能（剧本/分镜/提示词全流程）；AdityaRaj2434/awesome-muse-ai-skills（8 星）是 39 个 Muse AI 技能的合集目录。同日补录 imagineVid/Awesome-muse-video-prompts-and-skills（17 星）：面向模型层 Muse Video 的提示词库，每个案例保留创作者出处、完整提示词与可播放成片，并附时序一致性测试与多语言指南，此前仅作附注提及，本轮升格单列。同日补录 LIUFelix2004/museAPI-video（185 星）：可自托管的 AI 视频创作平台，上游复用 muse2api，把导入的 Muse 账号池变成带 WORKBENCH 与无限画布的本地生视频工作台，生成消耗使用者自己账号的额度。</p>
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>简介</th><th>关系</th></tr>
@@ -159,6 +160,7 @@
 <tr><td class="repo"><a href="https://github.com/LuoJiangYong/muse-video-skill">LuoJiangYong/muse-video-skill</a></td><td class="num">264</td><td class="num">52</td><td>Python</td><td>面向 Muse Video 的创作技能：创意→剧本/分镜/美术/提示词→模型调用指令，38 案例技法库×六角色虚拟剧组，通用 Agent Skills 格式</td><td>技能（模型层 Muse Video）</td></tr>
 <tr><td class="repo"><a href="https://github.com/AdityaRaj2434/awesome-muse-ai-skills">AdityaRaj2434/awesome-muse-ai-skills</a></td><td class="num">8</td><td class="num">2</td><td>—</td><td>Muse AI 技能合集：自称 39 个经实测的技能，把 Muse AI 变成视频工作室、语音实验室、3D 工坊等，附安装指南</td><td>聚合列表/技能目录</td></tr>
 <tr><td class="repo"><a href="https://github.com/imagineVid/Awesome-muse-video-prompts-and-skills">imagineVid/Awesome-muse-video-prompts-and-skills</a></td><td class="num">17</td><td class="num">1</td><td>TypeScript</td><td>带来源可核查的 Muse Video 提示词库：真实成片、时序一致性测试、镜头工作流与多语言指南</td><td>聚合列表/提示词库（模型层 Muse Video）</td></tr>
+<tr><td class="repo"><a href="https://github.com/LIUFelix2004/museAPI-video">LIUFelix2004/museAPI-video</a></td><td class="num">185</td><td class="num">41</td><td>JavaScript</td><td>MuseAPI-Video：可自托管的 AI 视频创作平台，导入自己的 Muse 账号、用账号池额度生成视频，再在无限画布上编排</td><td>视频创作平台（模型层 Muse Video；基于 muse2api）</td></tr>
 </table></div>
 
 <h2 id="bridges">五、渠道桥接：把 Muse 接到微信等入口</h2>
